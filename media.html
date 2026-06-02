@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Social Media</title>
+<style>
+body{
+    font-family:Arial;
+    max-width:700px;
+    margin:auto;
+    padding:20px;
+}
+input,textarea{
+    width:100%;
+    padding:8px;
+    margin:5px 0;
+}
+button{
+    padding:8px 15px;
+    margin:5px 0;
+}
+.post{
+    border:1px solid #ccc;
+    padding:10px;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<h2>Mini Social Media App</h2>
+
+<input type="text" id="username" placeholder="Enter Username">
+
+<textarea id="postText" placeholder="What's on your mind?"></textarea>
+
+<button onclick="addPost()">Post</button>
+
+<div id="posts"></div>
+
+<script>
+let posts=[];
+
+function addPost(){
+    let user=document.getElementById("username").value;
+    let text=document.getElementById("postText").value;
+
+    if(!user || !text) return;
+
+    posts.unshift({
+        user:user,
+        text:text,
+        likes:0,
+        comments:[]
+    });
+
+    document.getElementById("postText").value="";
+    showPosts();
+}
+
+function likePost(i){
+    posts[i].likes++;
+    showPosts();
+}
+
+function commentPost(i){
+    let c=prompt("Enter Comment");
+    if(c){
+        posts[i].comments.push(c);
+        showPosts();
+    }
+}
+
+function showPosts(){
+    let output="";
+
+    posts.forEach((p,i)=>{
+        output+=`
+        <div class="post">
+            <h3>${p.user}</h3>
+            <p>${p.text}</p>
+
+            <button onclick="likePost(${i})">
+                ❤️ ${p.likes}
+            </button>
+
+            <button onclick="commentPost(${i})">
+                Comment
+            </button>
+
+            <div>
+                ${p.comments.map(x=>`<p>💬 ${x}</p>`).join("")}
+            </div>
+        </div>
+        `;
+    });
+
+    document.getElementById("posts").innerHTML=output;
+}
+
+showPosts();
+</script>
+
+</body>
+</html>
